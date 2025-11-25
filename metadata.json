@@ -1,0 +1,5 @@
+{
+  "name": "EduVideo Assistant",
+  "description": "Un asistente inteligente para recomendar videos educativos basados en una base de conocimientos curada.",
+  "requestFramePermissions": []
+}
