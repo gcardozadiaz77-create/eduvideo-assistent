@@ -13,10 +13,10 @@ export interface VideoResource {
   title: string;
   description: string;
   area: Area;
-  grade: string; // e.g., "Grado 6", "Primaria"
+  grade: string;
   topic: string;
   tags: string[];
-  url: string; // Using placeholder or real youtube links structure
+  url: string;
   thumbnail: string;
 }
 
@@ -38,10 +38,23 @@ export interface AssistantResponse {
   needsClarification?: boolean;
 }
 
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswerIndex: number;
+  explanation: string;
+}
+
+export interface QuizData {
+  title: string;
+  questions: QuizQuestion[];
+}
+
 export interface Message {
   id: string;
   role: 'user' | 'assistant' | 'system';
-  content: string; // Plain text for user, JSON string or formatted text for assistant
+  content: string;
   structuredResponse?: AssistantResponse;
   timestamp: number;
 }

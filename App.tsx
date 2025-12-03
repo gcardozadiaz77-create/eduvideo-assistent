@@ -78,7 +78,7 @@ const App: React.FC = () => {
       const errorMsg: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: "Lo siento, tuve problemas al conectar con la base de conocimientos. Por favor verifica tu conexión o intenta nuevamente.",
+        content: "Lo siento, tuve problemas al conectar con el servicio. Por favor verifica tu conexión o intenta nuevamente.",
         timestamp: Date.now()
       };
       setMessages(prev => [...prev, errorMsg]);
@@ -119,18 +119,16 @@ const App: React.FC = () => {
       {/* Header */}
       <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between shadow-sm z-10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-blue-200">
-            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
+          <div className="w-10 h-10 bg-gradient-to-br from-red-600 to-red-700 rounded-lg flex items-center justify-center shadow-red-200">
+             <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
           </div>
           <div>
             <h1 className="text-xl font-bold text-gray-800 tracking-tight">EduVideo Assistant</h1>
-            <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Recursos Educativos Curados</p>
+            <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Videos Educativos + Evaluaciones</p>
           </div>
         </div>
         <div className="hidden sm:block text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-          Base de Datos: <span className="font-semibold text-gray-700">Activa</span>
+          Fuente: <span className="font-semibold text-gray-700">YouTube Index</span>
         </div>
       </header>
 
@@ -143,7 +141,7 @@ const App: React.FC = () => {
             <div className="text-center py-12 px-4">
               <h3 className="text-2xl font-bold text-gray-800 mb-3">¿Qué deseas enseñar hoy?</h3>
               <p className="text-gray-600 mb-8 max-w-lg mx-auto">
-                Busco en nuestra base de datos para recomendarte los mejores videos según el área, tema y grado escolar.
+                Busco en YouTube los mejores videos educativos según el área, tema y grado escolar. Además, puedo generar cuestionarios automáticos para evaluar el aprendizaje.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
                 {[
@@ -155,9 +153,9 @@ const App: React.FC = () => {
                   <button 
                     key={i}
                     onClick={() => { setInputText(example); }}
-                    className="p-4 bg-white border border-gray-200 rounded-xl text-left hover:border-blue-400 hover:shadow-md transition-all group"
+                    className="p-4 bg-white border border-gray-200 rounded-xl text-left hover:border-red-400 hover:shadow-md transition-all group"
                   >
-                    <span className="text-blue-600 font-medium group-hover:text-blue-700 text-sm block mb-1">Ejemplo</span>
+                    <span className="text-red-600 font-medium group-hover:text-red-700 text-sm block mb-1">Ejemplo</span>
                     <span className="text-gray-800 font-medium">{example}</span>
                   </button>
                 ))}
@@ -172,12 +170,12 @@ const App: React.FC = () => {
               className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {msg.role === 'assistant' && (
-                 <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
-                   <span className="text-indigo-600 text-xs font-bold">AI</span>
+                 <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                   <span className="text-red-600 text-xs font-bold">AI</span>
                  </div>
               )}
               
-              <div className={`max-w-[90%] sm:max-w-[85%] ${msg.role === 'user' ? 'bg-blue-600 text-white rounded-2xl rounded-tr-none shadow-md px-5 py-3' : 'w-full'}`}>
+              <div className={`max-w-[90%] sm:max-w-[85%] ${msg.role === 'user' ? 'bg-red-600 text-white rounded-2xl rounded-tr-none shadow-md px-5 py-3' : 'w-full'}`}>
                 
                 {msg.role === 'user' ? (
                   <p className="text-base">{msg.content}</p>
@@ -197,7 +195,7 @@ const App: React.FC = () => {
                     {/* Recommendations Render */}
                     {msg.structuredResponse?.recommendations && msg.structuredResponse.recommendations.length > 0 && (
                       <div className="space-y-4 pl-0 sm:pl-4 mt-2">
-                        <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2 ml-1">Videos Recomendados</h4>
+                        <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2 ml-1">Videos Encontrados</h4>
                         {msg.structuredResponse.recommendations.map((video) => (
                           <VideoCard key={video.videoId} video={video} />
                         ))}
@@ -207,7 +205,7 @@ const App: React.FC = () => {
                     {/* Alternatives / Footer */}
                     {msg.structuredResponse?.recommendations?.length === 0 && !isLoading && (
                        <div className="bg-gray-100 p-4 rounded-xl text-gray-600 text-sm">
-                         No encontré videos exactos para esa búsqueda en la base de datos actual. Intenta ampliar el tema o cambiar el área.
+                         No encontré videos exactos. Intenta con un tema más general.
                        </div>
                     )}
                   </div>
@@ -218,8 +216,8 @@ const App: React.FC = () => {
 
           {isLoading && (
             <div className="flex justify-start">
-               <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center mr-3 mt-1">
-                 <span className="text-indigo-600 text-xs font-bold">AI</span>
+               <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mr-3 mt-1">
+                 <span className="text-red-600 text-xs font-bold">AI</span>
                </div>
                <LoadingDots />
             </div>
@@ -232,7 +230,7 @@ const App: React.FC = () => {
       {/* Input Area */}
       <footer className="bg-white border-t border-gray-200 p-4 sm:p-6">
         <div className="max-w-4xl mx-auto">
-          <form onSubmit={handleSendMessage} className="relative flex items-center shadow-sm rounded-2xl border border-gray-300 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-transparent transition-all overflow-hidden bg-gray-50">
+          <form onSubmit={handleSendMessage} className="relative flex items-center shadow-sm rounded-2xl border border-gray-300 focus-within:ring-2 focus-within:ring-red-500 focus-within:border-transparent transition-all overflow-hidden bg-gray-50">
             <input
               type="text"
               value={inputText}
@@ -246,7 +244,7 @@ const App: React.FC = () => {
               disabled={!inputText.trim() || isLoading}
               className={`absolute right-2 p-2 rounded-xl transition-all ${
                 inputText.trim() && !isLoading 
-                ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm' 
+                ? 'bg-red-600 text-white hover:bg-red-700 shadow-sm' 
                 : 'bg-gray-200 text-gray-400 cursor-not-allowed'
               }`}
             >
@@ -256,7 +254,7 @@ const App: React.FC = () => {
             </button>
           </form>
           <p className="text-center text-xs text-gray-400 mt-3">
-            El asistente utiliza únicamente la base de datos interna. No genera enlaces externos.
+            Busco contenido educativo verificado en YouTube. Los enlaces son generados por IA y pueden requerir validación.
           </p>
         </div>
       </footer>
